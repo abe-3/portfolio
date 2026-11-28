@@ -1,26 +1,72 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "@heroui/styles";
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/*
+ * HeroUI's own theme variables, re-valued: warm paper instead of white in light mode, layered
+ * charcoal instead of near-black in dark mode. Components keep using HeroUI's tokens
+ * (bg-background, bg-surface, text-muted, border-border, ...); only the values change here.
+ * The --sig-* and wave variables are the waveform's signal colors, which HeroUI has no tokens for.
+ */
+:root {
+  --background: #ece8df;
+  --foreground: #1e2421;
+  --surface: #f6f3ec;
+  --surface-secondary: #ebe6dc;
+  --surface-tertiary: #e3ddd1;
+  --overlay: #f8f6f0;
+  --muted: #5a6560;
+  --default: #e2ddd2;
+  --default-foreground: #1e2421;
+  --field-background: #f8f6f0;
+  --segment: #f8f6f0;
+  --border: #d3cdc0;
+  --separator: #e0dacd;
+
+  --wave-hatch: #00000012;
+  --wave-z: #8a7f2a;
+  --sig-clk: #67756e;
+  --sig-reset: #c8402f;
+  --sig-grad: #9c7406;
+  --sig-digital: #16833f;
+  --sig-analog: #0a7f8e;
+  --sig-embedded: #6a43c4;
+  --sig-dynamics: #b85a08;
+}
+
+.dark {
+  --background: #171c1b;
+  --foreground: #e7ede9;
+  --surface: #1f2524;
+  --surface-secondary: #262e2c;
+  --surface-tertiary: #2c3533;
+  --overlay: #232a29;
+  --muted: #97a8a0;
+  --default: #2c3533;
+  --default-foreground: #e7ede9;
+  --field-background: #1f2524;
+  --segment: #3a4643;
+  --border: #343f3c;
+  --separator: #283230;
+
+  --wave-hatch: #ffffff10;
+  --wave-z: #b3b46e;
+  --sig-clk: #93a39b;
+  --sig-reset: #ff7b6e;
+  --sig-grad: #e0b43c;
+  --sig-digital: #4ee488;
+  --sig-analog: #45dcea;
+  --sig-embedded: #bf9bff;
+  --sig-dynamics: #ffab5a;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  overflow-x: clip;
 }
