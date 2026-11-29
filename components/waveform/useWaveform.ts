@@ -11,6 +11,8 @@ const drawDuration = 1500;
 const glideDuration = 120;
 const zoomFactor = 1.6;
 const maxPixelsPerMonth = 140;
+// Narrow screens open zoomed in to at least this, so segment labels are readable, and scroll sideways.
+const readablePixelsPerMonth = 16;
 
 export const gradEdge = monthIndex(graduation.month);
 
@@ -41,7 +43,8 @@ export function useWaveform(buildNow: number) {
   const range = useMemo(() => timeWindow(projects, now), [now]);
 
   const [width, setWidth] = useState(0);
-  const [zoom, setZoom] = useState<number | 'fit'>('fit');
+  // 'auto' fits the window unless that would be too cramped to read; 'fit' always fits.
+  const [zoom, setZoom] = useState<number | 'fit' | 'auto'>('auto');
   const [cursor, setCursor] = useState(range.start);
   const [selection, setSelection] = useState<Selection>(null);
   const [simTime, setSimTime] = useState(range.start);
@@ -79,7 +82,7 @@ export function useWaveform(buildNow: number) {
 
   const months = range.end - range.start;
   const fitPpm = width / months;
-  const ppm = zoom === 'fit' ? fitPpm : Math.max(zoom, fitPpm);
+  const ppm = zoom === 'fit' ? fitPpm : Math.max(zoom === 'auto' ? readablePixelsPerMonth : zoom, fitPpm);
   const x = useCallback((edge: number) => (edge - range.start) * ppm, [range.start, ppm]);
 
   useEffect(() => {
@@ -100,6 +103,7 @@ export function useWaveform(buildNow: number) {
     let startedAt: number | null = null;
 
     const finish = () => {
+      centerOnCursor.current = true;
       setNow(clientNow);
       setSimTime(clientNow);
       setDrawing(false);
@@ -204,12 +208,10 @@ export function useWaveform(buildNow: number) {
     (factor: number) => {
       if (!fitPpm) return;
       centerOnCursor.current = true;
-      setZoom((z) => {
-        const next = Math.min(maxPixelsPerMonth, (z === 'fit' ? fitPpm : Math.max(z, fitPpm)) * factor);
-        return next <= fitPpm ? 'fit' : next;
-      });
+      const next = Math.min(maxPixelsPerMonth, ppm * factor);
+      setZoom(next <= fitPpm ? 'fit' : next);
     },
-    [fitPpm],
+    [fitPpm, ppm],
   );
 
   const zoomIn = useCallback(() => zoomBy(zoomFactor), [zoomBy]);
@@ -218,10 +220,11 @@ export function useWaveform(buildNow: number) {
 
   useLayoutEffect(() => {
     const el = wavesRef.current;
-    if (!centerOnCursor.current || !el) return;
+    // While the draw-in plays, keep the cursor in view when the waves are wider than the screen.
+    if ((!centerOnCursor.current && !drawing) || !el) return;
     centerOnCursor.current = false;
     el.scrollLeft = x(cursor) - el.clientWidth / 2;
-  }, [x, cursor]);
+  }, [x, cursor, drawing]);
 
   useEffect(() => {
     const el = wavesRef.current;

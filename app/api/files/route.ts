@@ -1,7 +1,7 @@
 import { del, list } from '@vercel/blob';
 import { NextResponse, type NextRequest } from 'next/server';
 import { isSignedIn, sessionCookie } from '@/lib/auth';
-import { blobLimitResponse } from '@/lib/blob';
+import { blobLimitResponse, storageLimitBytes, storageUsedBytes } from '@/lib/blob';
 
 // proxy.ts already blocks signed-out requests, but a matcher typo or a future refactor of the
 // proxy shouldn't be enough to expose files, so every handler checks again.
@@ -14,6 +14,9 @@ export async function GET(request: NextRequest) {
   const prefix = request.nextUrl.searchParams.get('prefix') ?? '';
 
   try {
+    if (request.nextUrl.searchParams.has('usage')) {
+      return NextResponse.json({ usedBytes: await storageUsedBytes(), limitBytes: storageLimitBytes });
+    }
     const folders: string[] = [];
     const files: { pathname: string; size: number; uploadedAt: string }[] = [];
     let cursor: string | undefined;

@@ -18,10 +18,10 @@ const frequencies = [
 export default function Lab5() {
   return (
     <Writeup href={href} meta={<p>Spent 5 hours.</p>}>
-      <h2>Objective</h2>
+      <h2>Overview</h2>
       <p>
-        The purpose of this lab is to independently design a nontrivial digital system. Specifically, you will design a 4-key music keyboard that
-        plays notes onto an amplified speaker.
+        In this lab, we design a 4-key music keyboard on the FPGA that plays notes onto an amplified speaker. Each key sets how much gets added
+        to an accumulator every clock cycle, and the top bit of the accumulator drives the speaker as a square wave.
       </p>
 
       <Figure src={schematic} alt="Hand-drawn schematic: keys select a phase increment that feeds an accumulator flip-flop driving the speaker" narrow />

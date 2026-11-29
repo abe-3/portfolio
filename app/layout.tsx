@@ -1,13 +1,22 @@
-import type { Metadata } from 'next';
-import { Inter_Tight, JetBrains_Mono } from 'next/font/google';
-import './globals.css';
+import type { Metadata } from "next";
+import { Inter_Tight, JetBrains_Mono } from "next/font/google";
+import "./globals.css";
 
-const interTight = Inter_Tight({ subsets: ['latin'], weight: ['400', '500', '700'], variable: '--font-inter-tight' });
-const jetbrainsMono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '600'], variable: '--font-jetbrains-mono' });
+const interTight = Inter_Tight({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  variable: "--font-inter-tight",
+});
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "600"],
+  variable: "--font-jetbrains-mono",
+});
 
 export const metadata: Metadata = {
-  title: 'Abe Rock',
-  description: 'Electrical engineering, Harvey Mudd 2027. Projects shown as a waveform viewer.',
+  title: "Abraham Rock",
+  description:
+    "Electrical engineering, Harvey Mudd 2027. Projects shown as a waveform viewer.",
 };
 
 // HeroUI's dark theme keys off a .dark class rather than the media query, so set it on <html> before
@@ -23,9 +32,17 @@ const themeScript = `(() => {
   m.addEventListener('change', apply);
 })()`;
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
-    <html lang="en" className={`${interTight.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${interTight.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

@@ -5,7 +5,7 @@ import { redirect } from 'next/navigation';
 import { FileList } from '@/components/files/FileList';
 import { isSignedIn, sessionCookie } from '@/lib/auth';
 
-export const metadata: Metadata = { title: 'Files · Abe Rock', robots: { index: false } };
+export const metadata: Metadata = { title: 'Files · Abraham Rock', robots: { index: false } };
 
 export default async function FilesPage() {
   // Also enforced by proxy.ts; checked again so this page never renders for a signed-out request.

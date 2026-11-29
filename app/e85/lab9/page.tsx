@@ -28,11 +28,11 @@ const summary = [
 export default function Lab9() {
   return (
     <Writeup href={href} meta={<p>Spent 4 hours on this lab assignment.</p>}>
-      <h2>Objective</h2>
+      <h2>Overview</h2>
       <p>
-        The purpose of this lab is to learn to write performance-optimized code in C and assembly language and to understand the relationship
-        between the two. Specifically, you will design a microcontroller circuit for an airbag trigger that can respond to a simulated impact as
-        quickly as possible and will compare your optimized assembly and C versions to a non-optimized C version.
+        In this lab, we write the same program in C and in assembly to see how much faster we can make it. On the RED-V board, we designed an
+        airbag trigger that reads two inputs, one for an occupied seat and one for a high-G deceleration, and asserts a trigger output as fast
+        as possible when both are true. We then timed our assembly and optimized C versions against the original non-optimized C.
       </p>
 
       <DataTable label="Airbag trigger response times" columns={['Time (seconds)', 'Original C', 'Assembly', 'Optimized C']} rows={[...timings, ...summary]} />

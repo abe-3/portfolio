@@ -3,7 +3,7 @@ import { sampleProjects as projects } from '@/lib/sampleProjects';
 import { dateRange, monthIndex, monthLabel, nowEdge, timeWindow, toSpan } from '@/lib/time';
 import type { Project } from '@/types';
 
-const base: Project = { id: 'x', title: 'X', short: 'x', row: 'digital', org: 'O', start: '2025-09', end: 'now', tags: [] };
+const base: Project = { id: 'x', title: 'X', short: 'x', row: 'fpga', org: 'O', start: '2025-09', end: 'now', tags: [] };
 
 describe('time', () => {
   it('round-trips month indices to labels', () => {

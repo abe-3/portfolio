@@ -1,9 +1,10 @@
 import type { RowId, YearMonth } from '@/types';
 
 export const rows: { id: RowId; label: string; color: string }[] = [
-  { id: 'digital', label: 'digital', color: 'var(--sig-digital)' },
+  { id: 'fpga', label: 'fpga', color: 'var(--sig-fpga)' },
   { id: 'analog_rf', label: 'analog_rf', color: 'var(--sig-analog)' },
   { id: 'embedded', label: 'embedded', color: 'var(--sig-embedded)' },
+  { id: 'software', label: 'software', color: 'var(--sig-software)' },
   { id: 'dynamics', label: 'dynamics', color: 'var(--sig-dynamics)' },
 ];
 

@@ -3,6 +3,7 @@
 import { Button, ProgressBar, toast } from '@heroui/react';
 import { upload } from '@vercel/blob/client';
 import { useRef, useState, type DragEvent, type ReactNode } from 'react';
+import { formatSize } from './formatSize';
 
 const multipartThreshold = 100 * 1024 * 1024;
 
@@ -14,6 +15,22 @@ export function UploadButton({ prefix, onUploaded, children }: { prefix: string;
   const [dragging, setDragging] = useState(false);
 
   async function send(files: File[]) {
+    // The upload route also caps each file to the space left, but the Blob client hides its error
+    // message, so check here first to say why.
+    const usage = await fetch('/api/files?usage');
+    if (!usage.ok) {
+      toast.danger("Couldn't check storage space", { description: `Request failed (${usage.status})` });
+      return;
+    }
+    const { usedBytes, limitBytes } = (await usage.json()) as { usedBytes: number; limitBytes: number };
+    const needed = files.reduce((sum, f) => sum + f.size, 0);
+    if (needed > limitBytes - usedBytes) {
+      toast.danger('Not enough storage space', {
+        description: `${formatSize(Math.max(limitBytes - usedBytes, 0))} left, and ${files.length === 1 ? 'this file is' : 'these files are'} ${formatSize(needed)}.`,
+      });
+      return;
+    }
+
     setProgress(files.map((f) => ({ name: f.name, percent: 0 })));
     for (const [i, file] of files.entries()) {
       try {

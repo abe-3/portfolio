@@ -17,11 +17,11 @@ export const metadata = writeupMetadata(href);
 export default function Lab2() {
   return (
     <Writeup href={href} meta={<p>Spent 5.5 hours on lab.</p>}>
-      <h2>Objective</h2>
+      <h2>Overview</h2>
       <p>
-        The purpose of this lab is to learn to use Field Programmable Gate Array (FPGA) tools to simulate a SystemVerilog description of
-        combinational logic, then synthesize it onto the FPGA and download it onto an FPGA board. The lab tutorial will walk you through a full
-        adder and then you will design an instruction decoder circuit.
+        In this lab, we learn the FPGA tools by simulating SystemVerilog in Questa, then building it in Quartus and loading it onto the DE0-CV
+        board. After a tutorial with a full adder, we designed an instruction decoder that takes the ALUOp, funct3, op and funct7 bits and
+        outputs the 3-bit ALUControl signal.
       </p>
 
       <Figures cols={2}>

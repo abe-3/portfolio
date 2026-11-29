@@ -11,8 +11,12 @@ export const metadata = writeupMetadata(href);
 export default function Lab11() {
   return (
     <Writeup href={href} meta={<p>Spent 8 Hours.</p>}>
-      <h2>Objective</h2>
-      <p>In this lab, you will build, simulate, and debug a multicycle RISC-V processor in SystemVerilog.</p>
+      <h2>Overview</h2>
+      <p>
+        In this lab, using the controller from Lab 10, we build, simulate, and debug a multicycle RISC-V processor in SystemVerilog. Unlike the
+        single-cycle processor, it has a single unified memory for instructions and data, so the connections between the controller, datapath,
+        and memory change.
+      </p>
 
       <Figure src={diagram} alt="Hand-drawn block diagram of the multicycle RISC-V processor: controller, datapath and external memory" />
       <Figure

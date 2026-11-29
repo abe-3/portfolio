@@ -1,6 +1,6 @@
 export type YearMonth = `${number}-${'01' | '02' | '03' | '04' | '05' | '06' | '07' | '08' | '09' | '10' | '11' | '12'}`;
-export type RowId = 'digital' | 'analog_rf' | 'embedded' | 'dynamics';
-export type LinkKind = 'writeup' | 'pdf' | 'code' | 'video';
+export type RowId = 'fpga' | 'analog_rf' | 'embedded' | 'software' | 'dynamics';
+export type LinkKind = 'writeup' | 'pdf' | 'code' | 'video' | 'site';
 
 export type Project = {
   id: string;
@@ -11,6 +11,7 @@ export type Project = {
   start: YearMonth;
   end: YearMonth | 'now';
   org: string;
+  // blurb describes the project or course; result is what I did on it. The panel shows result first.
   blurb?: string;
   result?: string;
   image?: string;

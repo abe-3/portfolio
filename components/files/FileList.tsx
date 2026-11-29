@@ -2,23 +2,12 @@
 
 import { Alert, AlertDialog, Breadcrumbs, Button, EmptyState, Input, Link, Table, Toast, toast } from '@heroui/react';
 import { useEffect, useState } from 'react';
+import { formatSize } from './formatSize';
 import { UploadButton } from './UploadButton';
 
 type Listing = { folders: string[]; files: { pathname: string; size: number; uploadedAt: string }[] };
 
-const sizeFormat = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
 const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' });
-
-function formatSize(bytes: number): string {
-  const units = ['B', 'KB', 'MB', 'GB'];
-  let value = bytes;
-  let unit = 0;
-  while (value >= 1024 && unit < units.length - 1) {
-    value /= 1024;
-    unit++;
-  }
-  return `${sizeFormat.format(value)} ${units[unit]}`;
-}
 
 async function errorMessage(response: Response): Promise<string> {
   const body = (await response.json().catch(() => null)) as { error?: string } | null;

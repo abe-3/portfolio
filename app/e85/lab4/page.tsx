@@ -13,19 +13,17 @@ export const metadata = writeupMetadata(href);
 export default function Lab4() {
   return (
     <Writeup href={href} meta={<p>Spent 5 hours.</p>}>
-      <h2>Objective</h2>
+      <h2>Overview</h2>
       <p>
-        The purpose of this lab is to learn to design a finite state machine using behavioral SystemVerilog, write your own self-checking
-        testbench, and debug your design. In this lab you will design a Finite State Machine that implements an adventure game. You will write a
-        testbench to apply inputs to play the game.
+        In this lab, we design a finite state machine in behavioral SystemVerilog and write a testbench that checks it. The FSM is an adventure
+        game with seven rooms and one object, a sword, which I split into two FSMs: one for the rooms and one that tracks whether we have the
+        sword.
       </p>
       <p>
-        The adventure game that you will be designing has seven rooms and one object (a sword). The game begins in the Cave of Cacophony. To win
-        the game, you must first proceed east through the Twisty Tunnel and south to the Rapid River. From there, you will need to find a Vorpal
-        Sword in the Secret Sword Stash to the west. The sword will allow you to pass east from the Rapid River through the Dragon Den safely into
-        Victory Vault (at which point you have won the game). If you enter the Dragon Den without the Vorpal Sword, you will be devoured by a
-        dangerous dragon and be tossed into the Grievous Graveyard (where the game ends with you dead). The game remains in the Graveyard or Vault
-        until you reset it.
+        The game starts in the Cave of Cacophony. To win, you head east through the Twisty Tunnel and south to the Rapid River, then west to
+        grab the Vorpal Sword from the Secret Sword Stash. With the sword you can pass east through the Dragon Den into the Victory Vault.
+        Walking into the Dragon Den without it gets you devoured and tossed into the Grievous Graveyard. The game stays in the Graveyard or the
+        Vault until it is reset.
       </p>
 
       <Figure src={fsm} alt="Hand-drawn state diagrams and state transition table for the room and sword FSMs" />

@@ -13,6 +13,7 @@ const linkLabels: Record<LinkKind, string> = {
   pdf: 'Report (PDF)',
   code: 'Code',
   video: 'Video',
+  site: 'Website',
 };
 
 type Props = {
@@ -55,22 +56,30 @@ function ProjectDetail({ project }: { project: Project }) {
         <Typography.Heading level={2}>{project.title}</Typography.Heading>
       </Card.Header>
       <Card.Content className="flex flex-col gap-4">
-        {project.blurb && <Typography.Paragraph>{project.blurb}</Typography.Paragraph>}
         {project.result && <Typography.Paragraph weight="medium">{project.result}</Typography.Paragraph>}
+        {project.blurb && <Typography.Paragraph color={project.result ? 'muted' : 'default'}>{project.blurb}</Typography.Paragraph>}
         {project.parts && (
-          <ol className="flex flex-col gap-1.5">
-            {project.parts.map((part) => (
-              <li key={part.title}>
-                {part.href ? (
-                  <NextLink href={part.href} className={linkVariants().base()}>
-                    {part.title}
-                  </NextLink>
-                ) : (
-                  <Typography.Paragraph>{part.title}</Typography.Paragraph>
-                )}
-              </li>
-            ))}
-          </ol>
+          <div className="flex flex-col gap-2">
+            {project.parts.some((part) => part.href) && (
+              <Typography.Paragraph color="muted" weight="medium">
+                Write-ups
+              </Typography.Paragraph>
+            )}
+            <ol className="flex flex-col gap-1.5">
+              {project.parts.map((part) => (
+                <li key={part.title}>
+                  {part.href ? (
+                    // Underlined at rest, since HeroUI links otherwise only underline on hover and read as plain text here.
+                    <NextLink href={part.href} className={`${linkVariants().base()} underline`}>
+                      {part.title}
+                    </NextLink>
+                  ) : (
+                    <Typography.Paragraph>{part.title}</Typography.Paragraph>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </div>
         )}
         {project.image && (
           <Image
@@ -93,7 +102,8 @@ function ProjectDetail({ project }: { project: Project }) {
       {project.links && project.links.length > 0 && (
         <Card.Footer className="flex flex-wrap gap-2">
           {project.links.map((link) =>
-            link.href.startsWith('/') ? (
+            // PDFs aren't routes, so they skip the router (and its prefetch) and open in a new tab.
+            link.href.startsWith('/') && link.kind !== 'pdf' ? (
               <NextLink key={link.href} href={link.href} className={buttonVariants({ variant: 'secondary', size: 'sm' })}>
                 {linkLabels[link.kind]}
               </NextLink>

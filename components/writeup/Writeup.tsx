@@ -18,7 +18,7 @@ function findWriteup(href: string) {
 
 export function writeupMetadata(href: string): Metadata {
   const { part } = findWriteup(href);
-  return { title: `${part.title} · Abe Rock` };
+  return { title: `${part.title} · Abraham Rock` };
 }
 
 type Props = { href: string; meta?: ReactNode; children: ReactNode };
@@ -44,7 +44,7 @@ export function Writeup({ href, meta, children }: Props) {
         </Typography.Paragraph>
         <Typography.Heading level={1}>{part.title}</Typography.Heading>
         {meta && <Typography.Prose className="mt-2 text-muted">{meta}</Typography.Prose>}
-        <Typography.Prose className="mt-8 flex flex-col gap-4">{children}</Typography.Prose>
+        <Typography.Prose className="mt-8 flex flex-col gap-4 wrap-break-word">{children}</Typography.Prose>
       </article>
 
       <nav aria-label="Other write-ups" className="mx-auto mt-14 grid max-w-[820px] gap-3 min-[600px]:grid-cols-2">

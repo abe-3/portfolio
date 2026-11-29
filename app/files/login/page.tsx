@@ -2,7 +2,7 @@ import { Typography } from '@heroui/react';
 import type { Metadata } from 'next';
 import { LoginForm } from '@/components/files/LoginForm';
 
-export const metadata: Metadata = { title: 'Files · Abe Rock', robots: { index: false } };
+export const metadata: Metadata = { title: 'Files · Abraham Rock', robots: { index: false } };
 
 export default function LoginPage() {
   return (

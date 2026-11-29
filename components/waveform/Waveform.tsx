@@ -106,28 +106,24 @@ export function Waveform({ buildNow }: { buildNow: number }) {
   return (
     <section aria-label="Project timeline">
       <Card className="gap-0 overflow-hidden p-0">
-        <Toolbar aria-label="Waveform" className="w-full flex-wrap justify-start gap-x-5 gap-y-2 rounded-none border-b border-border px-3.5 py-2 font-mono text-sm text-muted">
-          <span>portfolio.vcd</span>
-          <span>
+        <Toolbar aria-label="Waveform" className="flex w-full flex-wrap items-center justify-start gap-x-5 gap-y-2 rounded-none border-b border-border px-3.5 py-2 font-mono text-sm text-muted">
+          <span className="hidden min-[600px]:inline">portfolio.vcd</span>
+          <span className="whitespace-nowrap">
             cursor <b className="font-semibold text-foreground">{monthLabel(cursor)}</b>
-          </span>
-          <span className="flex items-center gap-x-4">
-            <LegendKey style="solid">project</LegendKey>
-            <LegendKey style="dashed">teaching</LegendKey>
           </span>
           <div className="ml-auto">
             <ButtonGroup size="sm" variant="tertiary">
-            <Button isIconOnly aria-label="Zoom out" onPress={zoomOut}>
-              −
-            </Button>
-            <Button onPress={fit}>
-              <ButtonGroup.Separator />
-              Fit
-            </Button>
-            <Button isIconOnly aria-label="Zoom in" onPress={zoomIn}>
-              <ButtonGroup.Separator />+
-            </Button>
-          </ButtonGroup>
+              <Button isIconOnly aria-label="Zoom out" onPress={zoomOut}>
+                −
+              </Button>
+              <Button onPress={fit}>
+                <ButtonGroup.Separator />
+                Fit
+              </Button>
+              <Button isIconOnly aria-label="Zoom in" onPress={zoomIn}>
+                <ButtonGroup.Separator />+
+              </Button>
+            </ButtonGroup>
           </div>
         </Toolbar>
 
@@ -225,16 +221,6 @@ export function Waveform({ buildNow }: { buildNow: number }) {
         onPick={selectProject}
       />
     </section>
-  );
-}
-
-function LegendKey({ style, children }: { style: 'solid' | 'dashed'; children: string }) {
-  const line = style === 'solid' ? 'border-t-2 border-muted' : 'border-t-2 border-dashed border-muted';
-  return (
-    <span className="flex items-center gap-1.5">
-      <i className={`inline-block w-[18px] ${line}`} />
-      {children}
-    </span>
   );
 }
 

@@ -30,13 +30,13 @@ describe('buildLanes', () => {
   const lanes = buildLanes(projects, monthIndex('2026-12'));
 
   it('indexes lanes only when a row splits', () => {
-    expect(lanes.filter((l) => l.row === 'digital').map((l) => l.label)).toEqual(['digital']);
+    expect(lanes.filter((l) => l.row === 'fpga').map((l) => l.label)).toEqual(['fpga']);
     expect(lanes.filter((l) => l.row === 'embedded').map((l) => l.label)).toEqual(['embedded[0]', 'embedded[1]', 'embedded[2]']);
   });
 
   it('skips projects that have not started yet', () => {
     const early = buildLanes(projects, monthIndex('2024-02'));
     expect(early.flatMap((l) => l.spans).map((s) => s.project.id)).toEqual(['rig']);
-    expect(early.map((l) => l.label)).toEqual(['digital', 'analog_rf', 'embedded', 'dynamics']);
+    expect(early.map((l) => l.label)).toEqual(['fpga', 'analog_rf', 'embedded', 'software', 'dynamics']);
   });
 });

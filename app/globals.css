@@ -32,9 +32,10 @@
   --sig-clk: #67756e;
   --sig-reset: #c8402f;
   --sig-grad: #9c7406;
-  --sig-digital: #16833f;
+  --sig-fpga: #16833f;
   --sig-analog: #0a7f8e;
   --sig-embedded: #6a43c4;
+  --sig-software: #b8336a;
   --sig-dynamics: #b85a08;
 }
 
@@ -58,9 +59,10 @@
   --sig-clk: #93a39b;
   --sig-reset: #ff7b6e;
   --sig-grad: #e0b43c;
-  --sig-digital: #4ee488;
+  --sig-fpga: #4ee488;
   --sig-analog: #45dcea;
   --sig-embedded: #bf9bff;
+  --sig-software: #ff86bd;
   --sig-dynamics: #ffab5a;
 }
 
