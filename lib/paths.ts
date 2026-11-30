@@ -61,3 +61,8 @@ export function fitLabel(text: string, width: number): string {
   if (chars < 3) return '';
   return text.length > chars ? `${text.slice(0, chars - 1)}…` : text;
 }
+
+// The full title when it fits (zoomed in, or a long segment), otherwise the short name.
+export function segmentLabel(title: string, short: string, width: number): string {
+  return fitLabel(title, width) === title ? title : fitLabel(short, width);
+}

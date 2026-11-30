@@ -36,7 +36,8 @@
   --sig-analog: #0a7f8e;
   --sig-embedded: #6a43c4;
   --sig-software: #b8336a;
-  --sig-dynamics: #b85a08;
+  --sig-signals: #1f5fc4;
+  --sig-mechanical: #b85a08;
 }
 
 .dark {
@@ -63,7 +64,8 @@
   --sig-analog: #45dcea;
   --sig-embedded: #bf9bff;
   --sig-software: #ff86bd;
-  --sig-dynamics: #ffab5a;
+  --sig-signals: #7db0ff;
+  --sig-mechanical: #ffab5a;
 }
 
 body {

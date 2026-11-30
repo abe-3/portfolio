@@ -1,4 +1,4 @@
-import { busPoints, fitLabel, maxSlope, toPolygon, type Scale } from '@/lib/paths';
+import { busPoints, maxSlope, segmentLabel, toPolygon, type Scale } from '@/lib/paths';
 import type { Lane } from '@/types';
 
 const halfHeight = 10;
@@ -34,7 +34,7 @@ export function BusSignal({ lane, from, to, mid, x, selectedId, onSelect }: Prop
         const x0 = x(start);
         const x1 = x(end);
         const selected = project.id === selectedId;
-        const label = fitLabel(project.short, x1 - x0);
+        const label = segmentLabel(project.title, project.short, x1 - x0);
         return (
           <g
             key={project.id}

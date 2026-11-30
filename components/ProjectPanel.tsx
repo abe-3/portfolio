@@ -56,7 +56,6 @@ function ProjectDetail({ project }: { project: Project }) {
         <Typography.Heading level={2}>{project.title}</Typography.Heading>
       </Card.Header>
       <Card.Content className="flex flex-col gap-4">
-        {project.result && <Typography.Paragraph weight="medium">{project.result}</Typography.Paragraph>}
         {project.blurb && <Typography.Paragraph color={project.result ? 'muted' : 'default'}>{project.blurb}</Typography.Paragraph>}
         {project.parts && (
           <div className="flex flex-col gap-2">
@@ -80,6 +79,12 @@ function ProjectDetail({ project }: { project: Project }) {
               ))}
             </ol>
           </div>
+        )}
+        {project.result && (
+          // pre-line so a result covering two projects can break into paragraphs.
+          <Typography.Paragraph weight="medium" className="whitespace-pre-line">
+            {project.result}
+          </Typography.Paragraph>
         )}
         {project.image && (
           <Image
@@ -105,7 +110,7 @@ function ProjectDetail({ project }: { project: Project }) {
             // PDFs aren't routes, so they skip the router (and its prefetch) and open in a new tab.
             link.href.startsWith('/') && link.kind !== 'pdf' ? (
               <NextLink key={link.href} href={link.href} className={buttonVariants({ variant: 'secondary', size: 'sm' })}>
-                {linkLabels[link.kind]}
+                {link.label ?? linkLabels[link.kind]}
               </NextLink>
             ) : (
               <Link
@@ -115,7 +120,7 @@ function ProjectDetail({ project }: { project: Project }) {
                 rel="noopener noreferrer"
                 className={buttonVariants({ variant: 'secondary', size: 'sm' })}
               >
-                {linkLabels[link.kind]}
+                {link.label ?? linkLabels[link.kind]}
               </Link>
             ),
           )}

@@ -2,6 +2,23 @@ import type { Project } from '@/types';
 
 export const projects: Project[] = [
   {
+    id: 'george',
+    title: 'Skin Mechanics Research',
+    short: 'Skin Mechanics Research',
+    row: 'mechanical',
+    org: 'Research with Prof. Nancy Lape',
+    start: '2024-01',
+    end: '2025-05',
+    blurb:
+      'I did research with Prof. Nancy Lape on how stretching and humidity change the skin’s barrier, which matters for delivering drugs through the skin. Most of my work was on George, a device that stretches a small patch of skin on someone’s arm and measures how it responds. We redesigned and remachined nearly every part in SOLIDWORKS, amplified its load cell signals, and wrote new code for its tests, with closed-loop PID control holding the skin at a set force. Then we measured transepidermal water loss (TEWL), the rate that water passes through the skin into the air, at different humidities with over 20 participants, and while stretching the skin on George. I also gave a lightning talk on redesigning George to drive both of its hands from one motor, to ensure equal stretching from each side.',
+    image: '/img/george.jpg',
+    links: [
+      { kind: 'pdf', href: '/reports/skin-mechanics-final-presentation.pdf', label: 'Final presentation (PDF)' },
+      { kind: 'pdf', href: '/reports/skin-mechanics-lightning-talk.pdf', label: 'Lightning talk (PDF)' },
+    ],
+    tags: ['Controls', 'Sensors', 'Microcontrollers', 'C', 'C++', 'MATLAB', 'CAD', 'Machining'],
+  },
+  {
     id: 'e85',
     title: 'Digital Electronics and Computer Engineering',
     short: 'Digital Electronics and Computer Engineering',
@@ -10,7 +27,7 @@ export const projects: Project[] = [
     start: '2024-08',
     end: '2024-12',
     blurb:
-      'In E85, we learned digital design from logic gates up to a processor. On an FPGA, I built an instruction decoder, an adventure game state machine and a 4-key music keyboard in SystemVerilog. Then we wrote C and assembly for a RISC-V microcontroller, including an airbag trigger tuned to fire as fast as possible, and finished by building and debugging a multicycle RISC-V processor in SystemVerilog.',
+      'In E85, we learned digital design from logic gates up to a processor. I designed an instruction decoder, an adventure game state machine and a 4-key music keyboard in SystemVerilog, using Questa to simulate and Quartus to build for an FPGA. Then we moved to a RISC-V microcontroller, where I wrote linear algebra routines in C, and an airbag trigger in both C and assembly to see how much faster I could make it. To finish, we built a multicycle RISC-V processor in SystemVerilog and debugged it in simulation.',
     parts: [
       { title: 'Lab 2: FPGA Tools and Combinational Logic Design', href: '/e85/lab2' },
       { title: 'Lab 4: Behavioral Verilog FSM', href: '/e85/lab4' },
@@ -19,7 +36,34 @@ export const projects: Project[] = [
       { title: 'Lab 9: Airbag Trigger', href: '/e85/lab9' },
       { title: 'Lab 11: Multicycle Processor', href: '/e85/lab11' },
     ],
-    tags: ['SystemVerilog', 'RISC-V', 'C', 'Quartus', 'Questa'],
+    tags: ['FPGA', 'Microcontrollers', 'SystemVerilog', 'C', 'Assembly'],
+  },
+  {
+    id: 'e80',
+    title: 'Autonomous Underwater Vehicle',
+    short: 'AUV',
+    row: 'analog_rf',
+    org: 'E80',
+    start: '2025-01',
+    end: '2025-05',
+    blurb:
+      'In E80, we built an autonomous underwater robot to measure how sunlight and water temperature change with depth, and took it out on the ocean at Dana Point. We used a pressure sensor to find its depth, two thermistors for the temperatures of the water and the solar panel, and a small solar panel for light, then designed an op-amp circuit for each one to scale its output into the Teensy’s input range. Then we wrote the state machine that runs a dive, keeping the thrusters off while logging so their electrical noise stays out of the data.',
+    image: '/img/auv.jpg',
+    links: [{ kind: 'pdf', href: '/reports/e80-auv.pdf' }],
+    tags: ['Circuit design', 'Sensors', 'Microcontrollers', 'Simulation'],
+  },
+  {
+    id: 'e84',
+    title: 'Full Bridge Rectifier',
+    short: 'Full Bridge Rectifier',
+    row: 'analog_rf',
+    org: 'E84',
+    start: '2025-01',
+    end: '2025-05',
+    blurb:
+      'In E84, we designed a full bridge rectifier that turns a 60 Hz sine wave into a mostly flat DC output. We picked a target ripple, sized the smoothing capacitor by hand from the RC circuit’s current, and simulated the design in Falstad to check our calculations. Then we built it on a breadboard, measured the input and output on an oscilloscope, and wrote the process up as a step-by-step tutorial.',
+    links: [{ kind: 'pdf', href: '/reports/e84-full-bridge-rectifier.pdf' }],
+    tags: ['Circuit design', 'Filters', 'Simulation'],
   },
   {
     id: 'e155',
@@ -30,9 +74,9 @@ export const projects: Project[] = [
     start: '2025-08',
     end: '2025-12',
     result:
-      'For the final project, we built DDRUM, a rhythm game with four piezo drum pads. I did all of the FPGA side in SystemVerilog: the game logic that scrolls notes down a 64×64 LED matrix, hit detection, the score display, debouncing for the pads and the SPI receiver for beats from the microcontroller. I also helped with the music, which the microcontroller streams from an SD card and plays through its DAC.',
+      'For the final project, we built DDRUM, a rhythm game played on four piezo drum pads. I did all of the FPGA side in SystemVerilog: the game logic that scrolls notes down a 64 by 64 LED matrix, the hit detection, the score display, the debouncing for the pads, and the SPI receiver for beats from the microcontroller. I also helped with the music, which the microcontroller streams from an SD card and plays through its DAC.',
     blurb:
-      'In E155, we learned to build systems that pair an FPGA with a microcontroller, writing SystemVerilog and C in labs that went from a keypad scanner up to an AES encryption accelerator.',
+      'In E155, we learned to build systems that pair an FPGA with a microcontroller. We wrote SystemVerilog and C in labs on multiplexed displays, keypad scanning, digital audio, interrupts and SPI. Then we combined the two in an AES encryption accelerator, where the microcontroller sends a message and a key over SPI and the FPGA sends back the encrypted result.',
     image: '/img/ddrum.jpg',
     links: [
       { kind: 'writeup', href: '/e155/ddrum' },
@@ -49,12 +93,12 @@ export const projects: Project[] = [
       { title: 'Lab 7: The Advanced Encryption Standard', href: '/e155/lab7' },
       { title: 'Project Final Report: DDRUM', href: '/e155/ddrum' },
     ],
-    tags: ['STM32', 'iCE40 FPGA', 'SystemVerilog', 'C', 'SPI', 'HUB75', 'AES'],
+    tags: ['FPGA', 'Microcontrollers', 'SystemVerilog', 'C', 'Communication protocols'],
   },
   {
     id: 'qickemu',
     title: 'HRL Laboratories Clinic Project: QickEmu',
-    short: 'HRL Laboratories Clinic Project: QickEmu',
+    short: 'QickEmu',
     row: 'fpga',
     org: 'Harvey Mudd College Engineering Clinic',
     start: '2025-08',
@@ -62,25 +106,47 @@ export const projects: Project[] = [
     blurb:
       'Researchers at Fermilab developed an open source quantum control package, known as the Quantum Instrumentation Control Kit (QICK), which contains both software and firmware for conducting qubit experiments on the Xilinx RFSoC. Currently, debugging and testing is limited to the analog outputs of the RFSoC, and requires physical hardware and expensive test equipment to verify sequence accuracy. To address this, HRL Laboratories proposed creating an open-source software emulation of the QICK firmware using Verilator.',
     result:
-      'I was on the digital subteam in the fall, getting QICK’s signal generator to run in Verilator. I translated its VHDL modules to SystemVerilog by hand, then formally verified each translation against the original with SymbiYosys, proving their outputs match for every input. I also wrote our own SystemVerilog versions of the Xilinx BRAM and FIFO IP, and checked them against Vivado’s with a random-input testbench that compares every output on every clock cycle.',
+      'In the fall, I worked on the digital subteam to get QICK’s signal generator running in Verilator. I translated its VHDL modules to SystemVerilog by hand, then formally verified each translation against the original with SymbiYosys, proving that their outputs match for every input. Then I wrote our own SystemVerilog versions of the Xilinx BRAM and FIFO IP, and compared them with Vivado’s in a random-input testbench that checks every output on every clock cycle.',
     links: [
       { kind: 'pdf', href: '/reports/qickemu-final-report.pdf' },
       { kind: 'code', href: 'https://github.com/hrl-labs-clinic-25-26/qick' },
     ],
-    tags: ['SystemVerilog', 'VHDL', 'Verilator', 'SymbiYosys', 'Vivado', 'AXI'],
+    tags: ['FPGA', 'SystemVerilog', 'VHDL', 'Verification', 'Simulation', 'Communication protocols'],
   },
   {
-    id: 'e171',
-    title: 'Dynamics of Elastic Systems',
-    short: 'Dynamics of Elastic Systems',
-    row: 'dynamics',
-    org: 'E171',
+    id: 'e101',
+    title: 'Signals and Systems',
+    short: 'Signals',
+    row: 'signals_ctrl',
+    org: 'E101',
     start: '2025-08',
     end: '2025-12',
     blurb:
-      'In E171, we modeled a gantry crane carrying a hanging load as a two degree of freedom system. We derived the equations of motion with Newton’s laws and with Lagrange’s equations, linearized them for small swings, and used modal analysis to find the natural frequencies and mode shapes. Then we solved the full nonlinear equations numerically in MATLAB and compared them with the linear model in time and frequency, using FFTs and RMS error to see where the small-angle assumption stops holding.',
-    links: [{ kind: 'pdf', href: '/reports/e171-gantry-trolley.pdf' }],
-    tags: ['MATLAB', 'ode45', 'Lagrangian mechanics', 'Modal analysis', 'FFT'],
+      'In E101, we learned how continuous-time and discrete-time signals and systems connect, and how to represent them in the time and frequency domains. We used impulse responses and convolution to find how a system responds, and Fourier series and transforms to find its frequency response. Then we applied them to filtering, modulation and sampling, simulating in both domains.',
+    result:
+      'For the final project, the problem was to clean up a 10 Hz pulse train, removing its harmonics and leaving only the fundamental. We derived and built a fourth-order Butterworth filter from two Sallen-Key op-amp stages, then designed a digital comb filter to run after it on an Arduino, placing zeros on the unit circle at each harmonic we wanted to cancel. Then we sampled both filters and compared them with theory in MATLAB, using FFTs and a Hanning window to see how aliasing and spectral leakage change the measurements.',
+    image: '/img/e101-filters.jpg',
+    links: [{ kind: 'pdf', href: '/reports/e101-harmonic-filters.pdf' }],
+    tags: ['Signal processing', 'Filters', 'Circuit design', 'Microcontrollers', 'MATLAB'],
+  },
+  {
+    id: 'e102',
+    title: 'Control Theory',
+    short: 'Controls',
+    row: 'signals_ctrl',
+    org: 'E102',
+    start: '2026-01',
+    end: '2026-05',
+    blurb:
+      'In E102, we learned to design feedback control systems in continuous and discrete time. We used Laplace and z-transforms to analyze performance and stability, and state space to check whether a system can be controlled and observed. Then we designed the control itself, with compensators and pole placement.',
+    result:
+      'For the first project, the problem was to balance an inverted pendulum on a cart while moving the cart 1 meter in 10 seconds, with no overshoot and a limit on its acceleration. We linearized the equations of motion into state space, then designed full state feedback with integral control and an observer, choosing gains with pole placement and LQR. Then we simulated it on the full nonlinear system in Simulink, adding disturbances to see where the linear controller stops holding.\n\nFor the second, the problem was to control an op-amp RC circuit with an Arduino, so that its output reaches a 2.5 V step within 4 seconds with almost no overshoot, no steady-state error and as little control effort as possible. We designed a PI compensator and an observer-based LQR controller, tuned both with an optimizer in MATLAB (fmincon), and programmed them on the Arduino. Then we compared the measured responses with Simulink to see where errors come from, like using PWM in place of a DAC.',
+    image: '/img/e102-simulink.jpg',
+    links: [
+      { kind: 'pdf', href: '/reports/e102-inverted-pendulum.pdf', label: 'Inverted pendulum report (PDF)' },
+      { kind: 'pdf', href: '/reports/e102-digital-controller.pdf', label: 'Digital controller report (PDF)' },
+    ],
+    tags: ['Controls', 'Modeling', 'Optimization', 'Microcontrollers', 'Simulation', 'MATLAB'],
   },
   {
     id: 'makerspace',
@@ -93,12 +159,12 @@ export const projects: Project[] = [
     blurb:
       'MAKE is the unified management application for HMC’s Makerspace. It handles inventory management and discovery, workshop scheduling and registration, tool checkout, shift scheduling, the steward proficiency program, student grant applications, and restock requests.',
     result:
-      'As a steward, I worked shifts helping people in the Makerspace. I also worked on MAKE, its website. For v3, a rebuild in TypeScript throughout with a more object-oriented data model, I wrote the Python scripts that ported the v2 database to the new schema, turning old roles and shift availability into v3’s role and schedule records and pruning old accounts. I also built the inventory and quick transfer pages, redesigned the workshops page, added file upload and transfer, and reworked restock requests so they stopped glitching.',
+      'As a steward, I worked shifts helping people in the Makerspace, and I worked on MAKE, its website. For v3, a rebuild in TypeScript throughout with a more object-oriented data model, I wrote the Python scripts that ported the v2 database to the new schema, turning old roles and shift availability into v3’s role and schedule records and pruning old accounts. Then I built the inventory and quick transfer pages, redesigned the workshops page, added file upload and transfer, and reworked restock requests so they stopped glitching.',
     links: [
       { kind: 'site', href: 'https://make.hmc.edu/' },
       { kind: 'code', href: 'https://github.com/HMC-Makerspace/MAKE' },
     ],
-    tags: ['TypeScript', 'React', 'HeroUI', 'Tailwind CSS', 'MongoDB', 'Express', 'Python'],
+    tags: ['Web development', 'TypeScript', 'JavaScript', 'React', 'CSS', 'Databases', 'Python'],
   },
   {
     id: 'workshops',
@@ -109,26 +175,55 @@ export const projects: Project[] = [
     org: 'HMC Makerspace',
     start: '2024-11',
     end: '2025-11',
-    result:
-      'I designed three electronics workshops from scratch, built so a beginner could finish one in a two-hour session, and taught each one to up to eight people at a time.',
+    blurb:
+      'I designed three electronics workshops from scratch and taught each one to up to eight people at a time. I built each one around a circuit that a beginner could finish in a two-hour session, going from push buttons, to ultrasonic sensors, to a microcontroller with its own power system.',
     image: '/img/breadboard-watch.jpg',
     parts: [
       { title: 'Make a Piano, with push buttons (Nov 2024)' },
       { title: 'Make a Theremin, with ultrasonic sensors (Apr 2025)' },
       { title: 'Make a Breadboard Watch, with a tiny ATmega microcontroller, a 4-digit 7-segment display and its own power system (Nov 2025)' },
     ],
-    tags: ['ATmega', 'Ultrasonic sensors', '7-segment display', 'Circuit design', 'Teaching'],
+    tags: ['Teaching', 'Circuit design', 'Sensors', 'Microcontrollers'],
   },
   {
     id: 'raytheon',
     title: 'Raytheon (RTX)',
-    short: 'Raytheon',
+    short: 'RTX',
     row: 'fpga',
     org: 'Electrical Engineering Intern · Tewksbury, MA',
     start: '2026-05',
     end: '2026-08',
     result:
-      'I emulated DDR3 and DDR4 memory on a Kintex UltraScale+ FPGA with Xilinx’s MIG IP, and built a traffic generator and a set of read and write sequences for it. I checked them in a Questa testbench, then ran combinations of them on Teradyne’s S9000 test station, sending serial commands and checking that the design reached the state I expected. I also validated I2C peripherals on production hardware, and wrote Python and pandas scripts to parse and plot test logs from thousands of devices, using chi-square tests to flag recurring failures and unstable test points.',
-    tags: ['Kintex UltraScale+', 'Xilinx MIG', 'DDR3/DDR4', 'Questa', 'Python', 'pandas'],
+      'At Raytheon, I emulated DDR3 and DDR4 memory on a Kintex UltraScale+ FPGA using Xilinx’s MIG IP. I built a traffic generator and a set of read and write sequences for it, and checked them in a Questa testbench. Then I ran combinations of them on Teradyne’s S9000 test station, sending serial commands to see whether the design reached the state I expected. I also validated I2C peripherals on production hardware, and wrote Python and pandas scripts to parse and plot test logs from thousands of devices, using chi-square tests to flag recurring failures and unstable test points.',
+    tags: ['FPGA', 'Verification', 'Communication protocols', 'Python', 'Data analysis'],
+  },
+  {
+    id: 'e171',
+    title: 'Dynamics of Elastic Systems',
+    short: 'Dynamics of Elastic Systems',
+    row: 'mechanical',
+    org: 'E171',
+    start: '2026-08',
+    end: '2026-12',
+    blurb:
+      'In E171, we modeled a gantry crane carrying a hanging load as a two degree of freedom system. We derived the equations of motion with Newton’s laws and with Lagrange’s equations, linearized them for small swings, and used modal analysis to find the natural frequencies and mode shapes. Then we solved the full nonlinear equations numerically in MATLAB and compared them with the linear model in time and frequency, using FFTs and RMS error to see where the small-angle assumption stops holding.',
+    links: [{ kind: 'pdf', href: '/reports/e171-gantry-trolley.pdf' }],
+    tags: ['Modeling', 'Simulation', 'Signal processing', 'MATLAB'],
+  },
+  {
+    id: 'e157',
+    title: 'Radio Frequencies',
+    short: 'RF',
+    row: 'analog_rf',
+    org: 'E157',
+    start: '2026-08',
+    end: '2026-12',
+    blurb:
+      'In E157, we learned to design and analyze high-speed communication circuits, with an emphasis on microwave design, measurement techniques and wireless communication links.',
+    result:
+      'For the first design project, I designed a 100 MHz low-pass filter for a 50 ohm system. I picked a fifth-order Chebyshev filter by hand, found the component values from filter tables, and compared them with a MATLAB optimizer (fmincon). Then I simulated it with ideal and real lab parts, soldered it onto a board, and measured its S-parameters on a VNA to see where the real filter differs from the simulations.',
+    image: '/img/rf-filter.jpg',
+    links: [{ kind: 'pdf', href: '/reports/e157-low-pass-filter.pdf', label: 'Low-pass filter report (PDF)' }],
+    tags: ['RF', 'Filters', 'Circuit design', 'Optimization', 'Simulation', 'MATLAB'],
   },
 ];

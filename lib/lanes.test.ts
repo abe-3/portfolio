@@ -37,6 +37,6 @@ describe('buildLanes', () => {
   it('skips projects that have not started yet', () => {
     const early = buildLanes(projects, monthIndex('2024-02'));
     expect(early.flatMap((l) => l.spans).map((s) => s.project.id)).toEqual(['rig']);
-    expect(early.map((l) => l.label)).toEqual(['fpga', 'analog_rf', 'embedded', 'software', 'dynamics']);
+    expect(early.map((l) => l.label)).toEqual(['fpga', 'analog_rf', 'signals_ctrl', 'embedded', 'software', 'mechanical']);
   });
 });

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { sampleProjects as projects } from '@/lib/sampleProjects';
 import { buildLanes } from '@/lib/lanes';
-import { bitPoints, busPoints, clockPoints, fitLabel, maxSlope, type Point } from '@/lib/paths';
+import { bitPoints, busPoints, clockPoints, fitLabel, maxSlope, segmentLabel, type Point } from '@/lib/paths';
 import { monthIndex } from '@/lib/time';
 
 const ppm = 23.7;
@@ -66,5 +66,13 @@ describe('fitLabel', () => {
     expect(fitLabel('serdes_sim', 200)).toBe('serdes_sim');
     expect(fitLabel('serdes_sim', 14 + 7.4 * 5)).toBe('serd…');
     expect(fitLabel('serdes_sim', 30)).toBe('');
+  });
+});
+
+describe('segmentLabel', () => {
+  it('shows the full title only when it fits', () => {
+    expect(segmentLabel('Control Theory', 'Controls', 200)).toBe('Control Theory');
+    expect(segmentLabel('Control Theory', 'Controls', 90)).toBe('Controls');
+    expect(segmentLabel('Control Theory', 'Controls', 14 + 7.4 * 5)).toBe('Cont…');
   });
 });

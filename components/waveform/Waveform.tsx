@@ -210,8 +210,7 @@ export function Waveform({ buildNow }: { buildNow: number }) {
       </Card>
 
       <Typography.Paragraph color="muted" size="sm" className="mt-2.5">
-        Click a segment to open a project. Drag along the timeline to slide the cursor (on a touch screen, drag along the dates at the top).
-        Dashed segments are teaching. Arrow keys step through projects.
+        Drag across the timeline! Click on projects.
       </Typography.Paragraph>
 
       <ProjectPanel
