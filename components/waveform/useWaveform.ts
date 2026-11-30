@@ -10,6 +10,8 @@ import type { Selection, Span } from '@/types';
 const drawDuration = 1500;
 const glideDuration = 120;
 const zoomFactor = 1.6;
+// How much one pixel of ctrl/cmd + wheel zooms. A pinch sends many small deltas, a mouse wheel a few big ones.
+const wheelZoomRate = 0.01;
 const maxPixelsPerMonth = 140;
 // Narrow screens open zoomed in to at least this, so segment labels are readable, and scroll sideways.
 const readablePixelsPerMonth = 16;
@@ -230,9 +232,16 @@ export function useWaveform(buildNow: number) {
     const el = wavesRef.current;
     if (!el) return;
     const onWheel = (e: WheelEvent) => {
-      if (!e.ctrlKey && !e.metaKey) return;
-      e.preventDefault();
-      zoomBy(e.deltaY < 0 ? zoomFactor : 1 / zoomFactor);
+      if (e.ctrlKey || e.metaKey) {
+        e.preventDefault();
+        zoomBy(Math.min(zoomFactor, Math.max(1 / zoomFactor, Math.exp(-e.deltaY * wheelZoomRate))));
+        return;
+      }
+      // overscroll-x-none covers this only while the waves overflow, so also stop a sideways scroll past
+      // either end here, or it moves the page instead.
+      const end = el.scrollWidth - el.clientWidth;
+      const pastEnd = e.deltaX < 0 ? el.scrollLeft <= 0 : el.scrollLeft >= end - 1;
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && pastEnd) e.preventDefault();
     };
     el.addEventListener('wheel', onWheel, { passive: false });
     return () => el.removeEventListener('wheel', onWheel);

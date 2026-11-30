@@ -1,7 +1,7 @@
 'use client';
 
 import { Button, ButtonGroup, Card, Toolbar, Typography } from '@heroui/react';
-import { memo, useRef, type PointerEvent } from 'react';
+import { memo, useRef, useState, type PointerEvent } from 'react';
 import { ProjectPanel } from '@/components/ProjectPanel';
 import { resetRelease, rowHeight, rulerHeight, signalColors } from '@/data/rows';
 import type { Scale } from '@/lib/paths';
@@ -54,6 +54,8 @@ export function Waveform({ buildNow }: { buildNow: number }) {
 
   const drag = useRef<Drag | null>(null);
   const dragged = useRef(false);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const [panelHeight, setPanelHeight] = useState(0);
 
   const offsetX = (e: { clientX: number; currentTarget: HTMLDivElement }) => e.clientX - e.currentTarget.getBoundingClientRect().left;
 
@@ -65,6 +67,7 @@ export function Waveform({ buildNow }: { buildNow: number }) {
     if (e.pointerType === 'touch' && !onRuler) return;
     drag.current = { pointerId: e.pointerId, startX: e.clientX, dragging: onRuler };
     dragged.current = false;
+    setPanelHeight(panelRef.current?.offsetHeight ?? 0);
     if (onRuler) {
       e.currentTarget.setPointerCapture(e.pointerId);
       placeCursor(offsetX(e), false);
@@ -160,7 +163,7 @@ export function Waveform({ buildNow }: { buildNow: number }) {
             ))}
           </div>
 
-          <div ref={wavesRef} className="overflow-x-auto border-l" style={{ height }}>
+          <div ref={wavesRef} className="overflow-x-auto overflow-y-hidden overscroll-x-none border-l">
             {width > 0 && (
               <div
                 className="relative select-none"
@@ -218,12 +221,10 @@ export function Waveform({ buildNow }: { buildNow: number }) {
         Drag across the timeline! Click on projects.
       </Typography.Paragraph>
 
-      <ProjectPanel
-        selection={selection}
-        cursor={cursor}
-        spans={spans}
-        onPick={selectProject}
-      />
+      {/* Until something is selected, the space below never gets shorter than it was when the drag began, so the page can't jump. */}
+      <div ref={panelRef} style={{ minHeight: selection ? undefined : panelHeight }}>
+        <ProjectPanel selection={selection} cursor={cursor} spans={spans} onPick={selectProject} />
+      </div>
     </section>
   );
 }

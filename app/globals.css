@@ -67,6 +67,11 @@
   --sig-mechanical: #ffab5a;
 }
 
+/* Keeps the page from shifting sideways when the scrollbar comes and goes. */
+html {
+  scrollbar-gutter: stable;
+}
+
 body {
   @apply bg-background text-foreground;
 }
