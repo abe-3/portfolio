@@ -4,7 +4,7 @@ import { nowEdge } from '@/lib/time';
 
 export default function Home() {
   return (
-    <main className="mx-auto max-w-[1240px] px-[max(4vw,16px)] pb-12">
+    <main className="mx-auto max-w-7xl px-4 pb-12 md:px-12">
       <Header />
       <Waveform buildNow={nowEdge(new Date())} />
     </main>

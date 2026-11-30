@@ -1,4 +1,4 @@
-import { Typography } from '@heroui/react';
+import { Card, Typography } from '@heroui/react';
 import type { Metadata } from 'next';
 import { LoginForm } from '@/components/files/LoginForm';
 
@@ -6,9 +6,15 @@ export const metadata: Metadata = { title: 'Files · Abraham Rock', robots: { in
 
 export default function LoginPage() {
   return (
-    <main className="mx-auto flex min-h-dvh max-w-sm flex-col justify-center px-4 py-12">
-      <Typography.Heading level={1} className="mb-6">Files</Typography.Heading>
-      <LoginForm />
+    <main className="mx-auto flex min-h-dvh max-w-sm flex-col justify-center px-4">
+      <Card>
+        <Card.Header>
+          <Typography.Heading level={1}>Files</Typography.Heading>
+        </Card.Header>
+        <Card.Content>
+          <LoginForm />
+        </Card.Content>
+      </Card>
     </main>
   );
 }

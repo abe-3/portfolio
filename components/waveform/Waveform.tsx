@@ -26,6 +26,11 @@ const levels = (i: number) => ({ high: top(i) + 9, low: top(i) + rowHeight - 9 }
 
 type NameRow = { key: string; label: string; color: string; groupEnd: boolean; value: string | null };
 
+// Heights match rulerHeight (h-8) and rowHeight (h-9), so the columns line up with the drawing.
+const cell = 'flex items-center px-2 sm:px-3';
+const rowCell = (row: NameRow, selected = false) =>
+  `${cell} h-9 border-b ${row.groupEnd ? '' : 'border-separator'} ${selected ? 'bg-default' : ''}`;
+
 export function Waveform({ buildNow }: { buildNow: number }) {
   const {
     now,
@@ -106,48 +111,48 @@ export function Waveform({ buildNow }: { buildNow: number }) {
   return (
     <section aria-label="Project timeline">
       <Card className="gap-0 overflow-hidden p-0">
-        <Toolbar aria-label="Waveform" className="flex w-full flex-wrap items-center justify-start gap-x-5 gap-y-2 rounded-none border-b border-border px-3.5 py-2 font-mono text-sm text-muted">
-          <span className="hidden min-[600px]:inline">portfolio.vcd</span>
-          <span className="whitespace-nowrap">
-            cursor <b className="font-semibold text-foreground">{monthLabel(cursor)}</b>
-          </span>
-          <div className="ml-auto">
-            <ButtonGroup size="sm" variant="tertiary">
-              <Button isIconOnly aria-label="Zoom out" onPress={zoomOut}>
-                −
-              </Button>
-              <Button onPress={fit}>
-                <ButtonGroup.Separator />
-                Fit
-              </Button>
-              <Button isIconOnly aria-label="Zoom in" onPress={zoomIn}>
-                <ButtonGroup.Separator />+
-              </Button>
-            </ButtonGroup>
-          </div>
+        <Toolbar aria-label="Waveform" className="flex w-full flex-wrap gap-4 border-b px-3 py-2 font-mono">
+          <Typography.Paragraph size="sm" color="muted" className="max-sm:hidden">
+            portfolio.vcd
+          </Typography.Paragraph>
+          <Typography.Paragraph size="sm" color="muted">
+            cursor <b className="text-foreground">{monthLabel(cursor)}</b>
+          </Typography.Paragraph>
+          <ButtonGroup size="sm" variant="tertiary" className="ml-auto">
+            <Button isIconOnly aria-label="Zoom out" onPress={zoomOut}>
+              −
+            </Button>
+            <Button onPress={fit}>
+              <ButtonGroup.Separator />
+              Fit
+            </Button>
+            <Button isIconOnly aria-label="Zoom in" onPress={zoomIn}>
+              <ButtonGroup.Separator />+
+            </Button>
+          </ButtonGroup>
         </Toolbar>
 
-        <div className="grid grid-cols-[108px_minmax(0,1fr)] font-mono text-xs leading-none min-[600px]:grid-cols-[132px_150px_minmax(0,1fr)] min-[600px]:text-[13px]">
+        <div className="grid grid-cols-[108px_minmax(0,1fr)] font-mono text-xs sm:grid-cols-[132px_150px_minmax(0,1fr)]">
           <div>
-            <div className="flex h-8 items-center bg-surface-secondary px-2 text-muted min-[600px]:px-3">Signals</div>
+            <div className={`${cell} h-8 bg-surface-secondary text-muted`}>Signals</div>
             {rows.map((r) => (
               <div
                 key={r.key}
                 style={{ color: r.color }}
-                className={`flex h-9 items-center truncate border-b px-2 min-[600px]:px-3 ${r.groupEnd ? 'border-border' : 'border-separator'} ${r.key === selectedKey ? 'bg-default' : ''}`}
+                className={rowCell(r, r.key === selectedKey)}
               >
                 {r.label}
               </div>
             ))}
           </div>
 
-          <div className="hidden border-l border-border min-[600px]:block" aria-label="Values at cursor">
-            <div className="flex h-8 items-center bg-surface-secondary px-3 text-muted">Value</div>
+          <div className="border-l max-sm:hidden" aria-label="Values at cursor">
+            <div className={`${cell} h-8 bg-surface-secondary text-muted`}>Value</div>
             {rows.map((r) => (
               <div
                 key={r.key}
                 style={{ color: r.value === null ? 'var(--wave-z)' : r.color }}
-                className="flex h-9 items-center border-b border-separator px-3"
+                className={rowCell(r)}
                 title={r.value ?? undefined}
               >
                 <span className="truncate">{r.value ?? 'z'}</span>
@@ -155,7 +160,7 @@ export function Waveform({ buildNow }: { buildNow: number }) {
             ))}
           </div>
 
-          <div ref={wavesRef} className="overflow-x-auto border-l border-border" style={{ height }}>
+          <div ref={wavesRef} className="overflow-x-auto border-l" style={{ height }}>
             {width > 0 && (
               <div
                 className="relative select-none"
@@ -209,7 +214,7 @@ export function Waveform({ buildNow }: { buildNow: number }) {
         </div>
       </Card>
 
-      <Typography.Paragraph color="muted" size="sm" className="mt-2.5">
+      <Typography.Paragraph color="muted" size="sm" className="mt-2">
         Drag across the timeline! Click on projects.
       </Typography.Paragraph>
 

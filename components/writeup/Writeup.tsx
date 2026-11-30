@@ -28,8 +28,8 @@ export function Writeup({ href, meta, children }: Props) {
   const slug = href.split('/').pop();
 
   return (
-    <main className="mx-auto max-w-[1240px] px-[max(4vw,16px)] pb-16">
-      <div className="flex flex-wrap items-center justify-between gap-3 pt-5">
+    <main className="mx-auto max-w-7xl px-4 pb-12 md:px-12">
+      <div className="flex flex-wrap items-center justify-between gap-4 pt-6">
         <Breadcrumbs className="min-w-0 flex-wrap">
           <Breadcrumbs.Item href="/">portfolio</Breadcrumbs.Item>
           <Breadcrumbs.Item href={`/#${project.id}`}>{project.short}</Breadcrumbs.Item>
@@ -38,7 +38,7 @@ export function Writeup({ href, meta, children }: Props) {
         <ThemeToggle />
       </div>
 
-      <article className="mx-auto mt-10 max-w-[820px]">
+      <article className="mx-auto mt-10 max-w-3xl">
         <Typography.Paragraph color="muted" size="sm">
           {project.org}
         </Typography.Paragraph>
@@ -47,7 +47,7 @@ export function Writeup({ href, meta, children }: Props) {
         <Typography.Prose className="mt-8 flex flex-col gap-4 wrap-break-word">{children}</Typography.Prose>
       </article>
 
-      <nav aria-label="Other write-ups" className="mx-auto mt-14 grid max-w-[820px] gap-3 min-[600px]:grid-cols-2">
+      <nav aria-label="Other write-ups" className="mx-auto mt-14 grid max-w-3xl gap-4 sm:grid-cols-2">
         {prev?.href ? <PartLink title={prev.title} href={prev.href} label="Previous" /> : <span />}
         {next?.href && <PartLink title={next.title} href={next.href} label="Next" />}
       </nav>

@@ -1,6 +1,6 @@
 'use client';
 
-import { Alert, AlertDialog, Breadcrumbs, Button, EmptyState, Input, Link, Table, Toast, toast } from '@heroui/react';
+import { Alert, AlertDialog, Breadcrumbs, Button, EmptyState, Form, Input, Link, Table, Toast, toast } from '@heroui/react';
 import { useEffect, useState } from 'react';
 import { formatSize } from './formatSize';
 import { UploadButton } from './UploadButton';
@@ -69,7 +69,7 @@ export function FileList() {
       <Toast.Provider placement="bottom end" />
 
       <UploadButton prefix={prefix} onUploaded={reload}>
-        <form
+        <Form
           className="flex gap-2"
           onSubmit={(e) => {
             e.preventDefault();
@@ -79,11 +79,11 @@ export function FileList() {
             setPrefix(`${prefix}${name}/`);
           }}
         >
-          <Input aria-label="New folder name" placeholder="New folder" value={newFolder} onChange={(e) => setNewFolder(e.target.value)} />
+          <Input variant="secondary" aria-label="New folder name" placeholder="New folder" value={newFolder} onChange={(e) => setNewFolder(e.target.value)} />
           <Button type="submit" variant="secondary">
             Open
           </Button>
-        </form>
+        </Form>
       </UploadButton>
 
       <Breadcrumbs onAction={(key) => setPrefix(String(key))}>

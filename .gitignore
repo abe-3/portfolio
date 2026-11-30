@@ -15,7 +15,7 @@ dist/
 coverage/
 *.tsbuildinfo
 
-# env files (FILES_PASSWORD_HASH, SESSION_SECRET, BLOB_READ_WRITE_TOKEN)
+# secrets
 .env
 .env*.local
 .env.*
@@ -31,7 +31,7 @@ yarn-error.log*
 pnpm-debug.log*
 .pnpm-debug.log*
 
-# OS and editor
+# OS
 .DS_Store
 Thumbs.db
 *.pem

@@ -1,4 +1,4 @@
-import { Card } from '@heroui/react';
+import { Card, Separator, Typography } from '@heroui/react';
 import { Figure, Figures } from '@/components/writeup/Figure';
 import { Tex } from '@/components/writeup/Tex';
 import { Video } from '@/components/writeup/Video';
@@ -72,10 +72,10 @@ export default function Lab4() {
         <a href="https://www.st.com/resource/en/datasheet/stm32l432kc.pdf">STM32L432KCUx</a> to access its internal clock, GPIO clocks, and Timer
         clocks to generate electrical pulses and delays in the form of square waves.
       </p>
-      <div className="grid gap-x-4 min-[600px]:grid-cols-2 [&>iframe]:mb-0">
+      <Figures cols={2}>
         <Video id="wfF0zHeU3Zs" start={4} title="Beethoven - Für Elise" />
         <Video id="L42sbnQxEmw" start={5} title="Liszt - Un Sospiro" />
-      </div>
+      </Figures>
       <Video id="pwttcgZwqZU" title="E155 Lab 4" />
 
       <h2>Hardware Setup</h2>
@@ -115,7 +115,7 @@ export default function Lab4() {
         Maximum (ARR = 65635 = 0xFFFF): <Tex t="T=\frac{2501}{80 * 10^6 Hz}\times (65535) \approx 2.05 s" />.
       </p>
 
-      <hr />
+      <Separator />
 
       <h3>Pulse Width Modulation</h3>
       <p>Given the following formula:</p>
@@ -165,9 +165,9 @@ export default function Lab4() {
       <Figures cols={3}>
         {traces.map((trace) => (
           <Figure key={trace.freq} src={trace.src} alt={`${trace.freq} Hz Oscilloscope Trace`} caption={`${trace.freq} Hz Trace`} cols={3}>
-            <p className="mt-1.5 text-center text-sm text-muted">
+            <Typography.Paragraph size="xs" color="muted" align="center">
               Percent Error = <Tex t={trace.error} />
-            </p>
+            </Typography.Paragraph>
           </Figure>
         ))}
       </Figures>
@@ -183,7 +183,7 @@ export default function Lab4() {
         <Card.Header>
           <Card.Title>Claude AI Response Summary</Card.Title>
         </Card.Header>
-        <Card.Content className="typography-prose flex flex-col gap-3">
+        <Card.Content className="gap-4">
             <p>
               <strong>Recommended Timer:</strong> TIM2 (32-bit general-purpose timer)
             </p>

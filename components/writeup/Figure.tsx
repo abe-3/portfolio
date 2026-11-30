@@ -1,15 +1,13 @@
+import { ScrollShadow, Typography } from '@heroui/react';
 import Image, { type StaticImageData } from 'next/image';
 import type { ReactNode } from 'react';
 
 const sizes = {
-  1: '(max-width: 880px) 100vw, 820px',
-  2: '(max-width: 600px) 100vw, 410px',
-  3: '(max-width: 600px) 100vw, 280px',
-  4: '(max-width: 600px) 50vw, 205px',
+  1: '(max-width: 768px) 100vw, 768px',
+  2: '(max-width: 640px) 100vw, 384px',
+  3: '(max-width: 640px) 100vw, 256px',
+  4: '(max-width: 640px) 50vw, 192px',
 };
-
-// HeroUI's Typography classes, applied directly since <figcaption> isn't a Typography element.
-const captionClass = 'typography typography--body-xs typography--color-muted typography--align-center';
 
 type Props = {
   src: StaticImageData;
@@ -21,38 +19,49 @@ type Props = {
   narrow?: boolean;
 };
 
+function Caption({ children }: { children: ReactNode }) {
+  return (
+    <figcaption>
+      <Typography.Paragraph size="xs" color="muted" align="center">
+        {children}
+      </Typography.Paragraph>
+    </figcaption>
+  );
+}
+
+// my-0 drops the margin Prose puts on images, since the gap between blocks already spaces them.
 export function Figure({ src, alt, caption, children, cols = 1, narrow }: Props) {
   return (
-    <figure className={narrow ? 'mx-auto w-full max-w-[420px]' : undefined}>
+    <figure className={narrow ? 'mx-auto w-full max-w-md' : undefined}>
       <a href={src.src} target="_blank" rel="noopener" aria-label={`${alt}, full size`}>
-        <Image src={src} alt={alt} sizes={sizes[cols]} className="h-auto w-full" />
+        <Image src={src} alt={alt} sizes={sizes[cols]} className="my-0 h-auto w-full" />
       </a>
-      {caption && <figcaption className={captionClass}>{caption}</figcaption>}
+      {caption && <Caption>{caption}</Caption>}
       {children}
     </figure>
   );
 }
 
-const grid = { 2: 'min-[600px]:grid-cols-2', 3: 'min-[600px]:grid-cols-3', 4: 'grid-cols-2 min-[600px]:grid-cols-4' };
+const grid = { 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-3', 4: 'grid-cols-2 sm:grid-cols-4' };
 
 export function Figures({ cols, caption, children }: { cols: 2 | 3 | 4; caption?: ReactNode; children: ReactNode }) {
   return (
-    <div>
+    <figure>
       <div className={`grid gap-4 ${grid[cols]}`}>{children}</div>
-      {caption && <p className={captionClass}>{caption}</p>}
-    </div>
+      {caption && <Caption>{caption}</Caption>}
+    </figure>
   );
 }
 
 // A row of same-height images that scrolls sideways, for long runs of scope captures.
 export function Strip({ images }: { images: { src: StaticImageData; alt: string }[] }) {
   return (
-    <div className="flex snap-x gap-3 overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable image row">
+    <ScrollShadow orientation="horizontal" className="flex gap-3" tabIndex={0} role="region" aria-label="Scrollable image row">
       {images.map((image) => (
-        <a key={image.src.src} href={image.src.src} target="_blank" rel="noopener" className="shrink-0 snap-start">
-          <Image src={image.src} alt={image.alt} sizes="(max-width: 600px) 80vw, 460px" className="h-[200px] w-auto min-[600px]:h-[270px]" />
+        <a key={image.src.src} href={image.src.src} target="_blank" rel="noopener" className="shrink-0">
+          <Image src={image.src} alt={image.alt} sizes="(max-width: 640px) 80vw, 460px" className="my-0 h-50 w-auto sm:h-68" />
         </a>
       ))}
-    </div>
+    </ScrollShadow>
   );
 }

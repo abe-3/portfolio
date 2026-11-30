@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, ProgressBar, toast } from '@heroui/react';
+import { Button, Card, Label, ProgressBar, toast, Typography } from '@heroui/react';
 import { upload } from '@vercel/blob/client';
 import { useRef, useState, type DragEvent, type ReactNode } from 'react';
 import { formatSize } from './formatSize';
@@ -58,22 +58,24 @@ export function UploadButton({ prefix, onUploaded, children }: { prefix: string;
   }
 
   return (
-    <div
+    <Card
+      variant={dragging ? 'tertiary' : 'default'}
       onDragOver={(e) => {
         e.preventDefault();
         setDragging(true);
       }}
       onDragLeave={() => setDragging(false)}
       onDrop={onDrop}
-      className={`rounded-xl border-2 border-dashed p-4 ${dragging ? 'border-accent bg-accent/5' : 'border-border'}`}
     >
-      <div className="flex flex-wrap items-center gap-3">
+      <Card.Content className="flex-row flex-wrap items-center gap-3">
         <Button isDisabled={progress.length > 0} onPress={() => input.current?.click()}>
           Upload files
         </Button>
-        <span className="text-sm text-muted">or drop them here, into {prefix || 'the top level'}</span>
-        <div className="ml-auto">{children}</div>
-      </div>
+        <Typography.Paragraph size="sm" color="muted" className="mr-auto">
+          or drop them here, into {prefix || 'the top level'}
+        </Typography.Paragraph>
+        {children}
+      </Card.Content>
       <input
         ref={input}
         type="file"
@@ -86,20 +88,18 @@ export function UploadButton({ prefix, onUploaded, children }: { prefix: string;
         }}
       />
       {progress.length > 0 && (
-        <ul className="mt-4 flex flex-col gap-2">
+        <Card.Footer className="flex-col gap-2">
           {progress.map((p) => (
-            <li key={p.name}>
-              <ProgressBar aria-label={`Uploading ${p.name}`} value={p.percent} size="sm">
-                <span className="truncate text-sm">{p.name}</span>
-                <ProgressBar.Output />
-                <ProgressBar.Track>
-                  <ProgressBar.Fill />
-                </ProgressBar.Track>
-              </ProgressBar>
-            </li>
+            <ProgressBar key={p.name} aria-label={`Uploading ${p.name}`} value={p.percent} size="sm">
+              <Label className="truncate">{p.name}</Label>
+              <ProgressBar.Output />
+              <ProgressBar.Track>
+                <ProgressBar.Fill />
+              </ProgressBar.Track>
+            </ProgressBar>
           ))}
-        </ul>
+        </Card.Footer>
       )}
-    </div>
+    </Card>
   );
 }

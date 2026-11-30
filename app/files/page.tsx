@@ -1,4 +1,4 @@
-import { Button, Typography } from '@heroui/react';
+import { Button, Form, Typography } from '@heroui/react';
 import type { Metadata } from 'next';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
@@ -12,14 +12,14 @@ export default async function FilesPage() {
   if (!isSignedIn((await cookies()).get(sessionCookie)?.value)) redirect('/files/login');
 
   return (
-    <main className="mx-auto max-w-[960px] px-[max(4vw,16px)] pb-12">
-      <header className="flex items-center justify-between pt-[22px] pb-5">
+    <main className="mx-auto max-w-5xl px-4 pb-12 md:px-12">
+      <header className="flex items-center justify-between py-5">
         <Typography.Heading level={1}>Files</Typography.Heading>
-        <form action="/api/logout" method="post">
+        <Form action="/api/logout" method="post">
           <Button type="submit" size="sm" variant="tertiary">
             Sign out
           </Button>
-        </form>
+        </Form>
       </header>
       <FileList />
     </main>

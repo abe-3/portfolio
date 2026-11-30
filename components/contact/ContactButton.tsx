@@ -1,7 +1,6 @@
 'use client';
 
-import { Toast, toast } from '@heroui/react';
-import { linkVariants } from '@heroui/styles';
+import { Button, Toast, toast } from '@heroui/react';
 import { revealEmail } from './actions';
 
 async function requireEmail(): Promise<string> {
@@ -28,9 +27,9 @@ export function ContactButton() {
 
   return (
     <>
-      <button type="button" onClick={copy} className={linkVariants().base()}>
+      <Button size="sm" variant="tertiary" onPress={copy}>
         Email
-      </button>
+      </Button>
       <Toast.Provider placement="bottom end" />
     </>
   );

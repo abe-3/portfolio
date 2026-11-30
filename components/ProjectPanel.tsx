@@ -1,7 +1,6 @@
 'use client';
 
 import { Button, buttonVariants, Card, Chip, Link, Typography } from '@heroui/react';
-import { linkVariants } from '@heroui/styles';
 import Image from 'next/image';
 import NextLink from 'next/link';
 import { graduation } from '@/data/rows';
@@ -27,7 +26,7 @@ export function ProjectPanel({ selection, cursor, spans, onPick }: Props) {
   const project = selection?.kind === 'project' ? spans.find((s) => s.project.id === selection.id)?.project : undefined;
 
   return (
-    <Card className="mt-5 max-w-[780px]">
+    <Card className="mt-5 max-w-3xl">
       {project ? (
         <ProjectDetail project={project} />
       ) : selection?.kind === 'grad' ? (
@@ -55,30 +54,21 @@ function ProjectDetail({ project }: { project: Project }) {
         </Card.Description>
         <Typography.Heading level={2}>{project.title}</Typography.Heading>
       </Card.Header>
-      <Card.Content className="flex flex-col gap-4">
+      <Card.Content className="gap-4">
         {project.blurb && <Typography.Paragraph color={project.result ? 'muted' : 'default'}>{project.blurb}</Typography.Paragraph>}
         {project.parts && (
-          <div className="flex flex-col gap-2">
+          <Typography.Prose>
             {project.parts.some((part) => part.href) && (
               <Typography.Paragraph color="muted" weight="medium">
                 Write-ups
               </Typography.Paragraph>
             )}
-            <ol className="flex flex-col gap-1.5">
+            <ul className="my-0">
               {project.parts.map((part) => (
-                <li key={part.title}>
-                  {part.href ? (
-                    // Underlined at rest, since HeroUI links otherwise only underline on hover and read as plain text here.
-                    <NextLink href={part.href} className={`${linkVariants().base()} underline`}>
-                      {part.title}
-                    </NextLink>
-                  ) : (
-                    <Typography.Paragraph>{part.title}</Typography.Paragraph>
-                  )}
-                </li>
+                <li key={part.title}>{part.href ? <NextLink href={part.href}>{part.title}</NextLink> : part.title}</li>
               ))}
-            </ol>
-          </div>
+            </ul>
+          </Typography.Prose>
         )}
         {project.result && (
           // pre-line so a result covering two projects can break into paragraphs.
@@ -92,11 +82,11 @@ function ProjectDetail({ project }: { project: Project }) {
             alt={project.title}
             width={1200}
             height={750}
-            sizes="(max-width: 820px) 100vw, 736px"
+            sizes="(max-width: 768px) 100vw, 736px"
             className="h-auto w-full rounded-xl"
           />
         )}
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-2">
           {project.tags.map((tag) => (
             <Chip key={tag} size="sm">
               {tag}
@@ -105,7 +95,7 @@ function ProjectDetail({ project }: { project: Project }) {
         </div>
       </Card.Content>
       {project.links && project.links.length > 0 && (
-        <Card.Footer className="flex flex-wrap gap-2">
+        <Card.Footer className="flex-wrap gap-2">
           {project.links.map((link) =>
             // PDFs aren't routes, so they skip the router (and its prefetch) and open in a new tab.
             link.href.startsWith('/') && link.kind !== 'pdf' ? (
@@ -138,19 +128,19 @@ function ActiveAt({ cursor, spans, onPick }: { cursor: number; spans: Span[]; on
         <Card.Description>Cursor at {monthLabel(cursor)}</Card.Description>
         <Typography.Heading level={2}>{active.length > 0 ? `${active.length} active` : 'Nothing active'}</Typography.Heading>
       </Card.Header>
-      <Card.Content>
-        {active.length > 0 ? (
-          <div className="flex flex-wrap gap-2">
-            {active.map((s) => (
-              <Button key={s.project.id} variant="secondary" onPress={() => onPick(s.project.id)}>
-                {s.project.title}
-              </Button>
-            ))}
-          </div>
-        ) : (
+      {active.length > 0 ? (
+        <Card.Footer className="flex-wrap gap-2">
+          {active.map((s) => (
+            <Button key={s.project.id} variant="secondary" onPress={() => onPick(s.project.id)}>
+              {s.project.title}
+            </Button>
+          ))}
+        </Card.Footer>
+      ) : (
+        <Card.Content>
           <Typography.Paragraph>Click a segment to open a project.</Typography.Paragraph>
-        )}
-      </Card.Content>
+        </Card.Content>
+      )}
     </>
   );
 }

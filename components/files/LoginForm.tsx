@@ -1,6 +1,6 @@
 'use client';
 
-import { Alert, Button, Input, Label, TextField } from '@heroui/react';
+import { Alert, Button, Form, Input, Label, TextField } from '@heroui/react';
 import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
 
@@ -24,10 +24,10 @@ export function LoginForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-4">
+    <Form onSubmit={onSubmit} className="flex flex-col gap-4">
       <TextField name="password" type="password" isRequired autoFocus>
         <Label>Password</Label>
-        <Input autoComplete="current-password" />
+        <Input variant="secondary" autoComplete="current-password" />
       </TextField>
       {error && (
         <Alert status="danger">
@@ -40,6 +40,6 @@ export function LoginForm() {
       <Button type="submit" isPending={pending}>
         Sign in
       </Button>
-    </form>
+    </Form>
   );
 }

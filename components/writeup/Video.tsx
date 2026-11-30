@@ -9,7 +9,7 @@ export function Video({ id, title, start, portrait }: { id: string; title: strin
       allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
       referrerPolicy="strict-origin-when-cross-origin"
       allowFullScreen
-      className={portrait ? 'mx-auto aspect-[485/670] w-full max-w-90 rounded-xl' : 'aspect-video w-full rounded-xl'}
+      className={portrait ? 'mx-auto aspect-[485/670] w-full max-w-sm rounded-xl' : 'aspect-video w-full rounded-xl'}
     />
   );
 }
